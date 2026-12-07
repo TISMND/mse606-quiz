@@ -10,7 +10,9 @@ export const CHAPTERS = {
   10: 'Quality Control',
   11: 'Aggregate Planning',
   12: 'Inventory',
+  13: 'MRP & ERP',
   14: 'JIT & Lean',
+  15: 'Supply Chain',
 };
 const TYPES = ['cata', 'not', 'tf', 'term', 'single'];
 const blank = (s) => typeof s !== 'string' || !s.trim();

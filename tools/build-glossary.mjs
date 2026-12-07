@@ -8,11 +8,14 @@ const HOME = {
   'lead-time': 12, 'random-variation': 10, 'assignable-variation': 10, technology: 6, 'six-sigma': 9,
   outsourcing: 1, 'process-yield': 10, 'control-chart': 10, 'single-minute-exchange-of-die': 14,
   'taguchi-loss-function': 10, 'quality-of-conformance': 9, kaizen: 14, 'lean-operation': 14,
+  'dependent-demand': 12, 'independent-demand': 12, 'supply-chain': 1, 'supply-chain-management': 1,
+  'e-business': 1, 'fill-rate': 12, 'cross-docking': 12,
 };
 // Same id, DIFFERENT meaning in one chapter: give that chapter's entry its own id (refs in that chapter follow).
 const RENAME = {
   5: { efficiency: { id: 'efficiency-capacity', term: 'Efficiency (capacity)' } },
   3: { 'control-chart': { id: 'control-chart-forecasting', term: 'Control chart (forecasting)' } },
+  13: { 'time-fences': { id: 'time-fences-mrp', term: 'Time fences (MRP)' } },
 };
 
 const root = new URL('../', import.meta.url);
