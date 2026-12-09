@@ -49,6 +49,7 @@ export function renderMenu(ctx) {
       <button class="btn ghost" data-act="drill" ${misses ? '' : 'disabled'}>Drill My Wrong Answers<small>${misses ? `${misses} miss${misses === 1 ? '' : 'es'} waiting` : 'No misses waiting'}</small></button>
       <button class="btn ghost" data-act="exam" ${examN ? '' : 'disabled'}>Exam mode<small>${examN} questions · ${examMin} min · feedback at the end</small></button>
       ${glossaryButton(ctx)}
+      ${ctx.glossary && ctx.defsUI ? ctx.defsUI.menuButtonHTML(ctx, prefs) : ''}
       <div class="lbl">Stats</div>
       <div class="avg"><b>${pctText(avg)}</b><span>Average score</span></div>
       <div class="bars">${Object.keys(ctx.chapters).map((n) => {
@@ -80,6 +81,7 @@ export function renderMenu(ctx) {
       case 'drill': ctx.go('drill', prefs); break;
       case 'exam': ctx.go('exam', prefs); break;
       case 'glossary': ctx.go('glossary'); break;
+      case 'defs': ctx.go('defs', prefs); break;
       case 'reset':
         if (await confirmModal('Reset your scores? Your wrong-answer pool and skipped questions are kept.', 'Reset stats')) {
           ctx.setUser(resetStats(ctx.user)); draw();

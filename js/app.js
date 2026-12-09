@@ -7,7 +7,7 @@ import { toast } from './ui.js';
 
 const root = document.getElementById('app');
 const ctx = {
-  root, bank: [], byId: {}, chapters: {}, glossary: null, termsUI: null, user: emptyUser(), auth: { isAnonymous: true, cloud: false }, redraw: null,
+  root, bank: [], byId: {}, chapters: {}, glossary: null, termsUI: null, defsUI: null, user: emptyUser(), auth: { isAnonymous: true, cloud: false }, redraw: null,
   setUser(u) { ctx.user = u; saveUser(u); },
   logAnswer, signInGoogle, signOutUser,
   drillIds(ids) {
@@ -21,6 +21,7 @@ const ctx = {
     setKeys(null);
     if (screen === 'menu') return renderMenu(ctx);
     if (screen === 'glossary') return ctx.termsUI ? ctx.termsUI.renderGlossary(ctx) : renderMenu(ctx);
+    if (screen === 'defs') return ctx.defsUI && ctx.glossary ? ctx.defsUI.runDefs(ctx, prefs) : renderMenu(ctx);
     const qs = buildSession(ctx.bank, { mode: screen, chapters: prefs.chapters, length: prefs.length }, ctx.user);
     if (!qs.length) { toast('No questions to show.'); return renderMenu(ctx); }
     if (screen === 'exam') return runExam(ctx, qs);
@@ -43,6 +44,9 @@ async function main() {
         ctx.glossary = glossary;
         ctx.termsUI = ui;
         ctx.redraw?.();
+        // Optional definitions quiz, on top of the glossary: if it fails, its menu button stays hidden.
+        import('./defs-ui.js').then((d) => { ctx.defsUI = d; ctx.redraw?.(); })
+          .catch((e) => console.warn('[defs] unavailable', e.message));
       })
       .catch((e) => console.warn('[glossary] unavailable', e.message));
   } catch (e) {

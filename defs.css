@@ -1,0 +1,8 @@
+/* Definitions quiz. Loaded by js/defs-ui.js; uses the variables from styles.css and terms.css. */
+.dq b { color: var(--good); }
+.opt.dim { opacity: .55; }
+.opt .dwas { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+.opt .dwas b { color: var(--amber); }
+.dmore { margin-top: 16px; padding: 12px 13px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); }
+.dcard { cursor: default; }
+.dcard .dmore { margin-top: 10px; padding: 10px 0 0; border: 0; border-top: 1px dashed var(--line); border-radius: 0; background: none; }
